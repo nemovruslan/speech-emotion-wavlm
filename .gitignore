@@ -7,3 +7,4 @@ __pycache__/
 artifacts/*.onnx
 artifacts/*.onnx.data
 artifacts/*.pt
+artifacts/*.log
