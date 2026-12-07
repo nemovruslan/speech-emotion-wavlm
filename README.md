@@ -46,7 +46,7 @@ End-to-end models (waveform in, emotion out) on 240 clips of 4 held-out actors, 
 
 | Variant | Size | Latency per clip (median) | UAR, clean | UAR, telephone |
 |---|---|---|---|---|
-| Full 12-layer encoder, PyTorch (timing only) | 360 MB | 307 ms | – | – |
+| Full 12-layer encoder, PyTorch (timing only) | 360 MB (checkpoint) | 307 ms | – | – |
 | Cut at layer 6, PyTorch | – | 219 ms | 0.723 | 0.719 |
 | Cut at layer 6, ONNX float32 | 199 MB | 168 ms | 0.723 | 0.719 |
 | Cut at layer 6, ONNX int8 (dynamic quantization) | 76 MB | 148 ms | 0.742 | 0.688 |
