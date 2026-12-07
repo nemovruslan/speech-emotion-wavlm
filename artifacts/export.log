@@ -1,0 +1,54 @@
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]Loading weights: 100%|██████████| 248/248 [00:00<00:00, 13045.72it/s]
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]Loading weights: 100%|██████████| 248/248 [00:00<00:00, 13401.20it/s]
+C:\Users\RNemov\Desktop\diser\speech-emotion-wavlm\src\ser\export_onnx.py:36: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(net, (dummy,), str(path), input_names=["waveform"], output_names=["logits"],
+2026-12-07 19:16:04,657 Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+2026-12-07 19:16:05,338 Quantization parameters for tensor:"/wavlm/feature_projection/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,344 Quantization parameters for tensor:"/wavlm/encoder/layers.0/attention/Transpose_1_output_0" not specified
+2026-12-07 19:16:05,346 Quantization parameters for tensor:"/wavlm/encoder/layers.0/attention/Transpose_2_output_0" not specified
+2026-12-07 19:16:05,369 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.0/attention/MatMul_3]
+2026-12-07 19:16:05,369 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.0/attention/MatMul_4]
+2026-12-07 19:16:05,370 Quantization parameters for tensor:"/wavlm/encoder/layers.0/attention/Reshape_8_output_0" not specified
+2026-12-07 19:16:05,378 Quantization parameters for tensor:"/wavlm/encoder/layers.0/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,406 Quantization parameters for tensor:"/wavlm/encoder/layers.0/feed_forward/intermediate_act_fn/Mul_1_output_0" not specified
+2026-12-07 19:16:05,433 Quantization parameters for tensor:"/wavlm/encoder/layers.1/attention/Transpose_output_0" not specified
+2026-12-07 19:16:05,434 Quantization parameters for tensor:"/wavlm/encoder/layers.1/attention/Transpose_1_output_0" not specified
+2026-12-07 19:16:05,456 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.1/attention/MatMul_3]
+2026-12-07 19:16:05,456 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.1/attention/MatMul_4]
+2026-12-07 19:16:05,457 Quantization parameters for tensor:"/wavlm/encoder/layers.1/attention/Reshape_7_output_0" not specified
+2026-12-07 19:16:05,466 Quantization parameters for tensor:"/wavlm/encoder/layers.1/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,494 Quantization parameters for tensor:"/wavlm/encoder/layers.1/feed_forward/intermediate_act_fn/Mul_1_output_0" not specified
+2026-12-07 19:16:05,522 Quantization parameters for tensor:"/wavlm/encoder/layers.2/attention/Transpose_output_0" not specified
+2026-12-07 19:16:05,523 Quantization parameters for tensor:"/wavlm/encoder/layers.2/attention/Transpose_1_output_0" not specified
+2026-12-07 19:16:05,544 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.2/attention/MatMul_3]
+2026-12-07 19:16:05,545 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.2/attention/MatMul_4]
+2026-12-07 19:16:05,545 Quantization parameters for tensor:"/wavlm/encoder/layers.2/attention/Reshape_7_output_0" not specified
+2026-12-07 19:16:05,554 Quantization parameters for tensor:"/wavlm/encoder/layers.2/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,582 Quantization parameters for tensor:"/wavlm/encoder/layers.2/feed_forward/intermediate_act_fn/Mul_1_output_0" not specified
+2026-12-07 19:16:05,612 Quantization parameters for tensor:"/wavlm/encoder/layers.3/attention/Transpose_output_0" not specified
+2026-12-07 19:16:05,614 Quantization parameters for tensor:"/wavlm/encoder/layers.3/attention/Transpose_1_output_0" not specified
+2026-12-07 19:16:05,638 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.3/attention/MatMul_3]
+2026-12-07 19:16:05,639 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.3/attention/MatMul_4]
+2026-12-07 19:16:05,640 Quantization parameters for tensor:"/wavlm/encoder/layers.3/attention/Reshape_7_output_0" not specified
+2026-12-07 19:16:05,649 Quantization parameters for tensor:"/wavlm/encoder/layers.3/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,688 Quantization parameters for tensor:"/wavlm/encoder/layers.3/feed_forward/intermediate_act_fn/Mul_1_output_0" not specified
+2026-12-07 19:16:05,719 Quantization parameters for tensor:"/wavlm/encoder/layers.4/attention/Transpose_output_0" not specified
+2026-12-07 19:16:05,721 Quantization parameters for tensor:"/wavlm/encoder/layers.4/attention/Transpose_1_output_0" not specified
+2026-12-07 19:16:05,744 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.4/attention/MatMul_3]
+2026-12-07 19:16:05,744 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.4/attention/MatMul_4]
+2026-12-07 19:16:05,745 Quantization parameters for tensor:"/wavlm/encoder/layers.4/attention/Reshape_7_output_0" not specified
+2026-12-07 19:16:05,753 Quantization parameters for tensor:"/wavlm/encoder/layers.4/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,783 Quantization parameters for tensor:"/wavlm/encoder/layers.4/feed_forward/intermediate_act_fn/Mul_1_output_0" not specified
+2026-12-07 19:16:05,815 Quantization parameters for tensor:"/wavlm/encoder/layers.5/attention/Transpose_output_0" not specified
+2026-12-07 19:16:05,817 Quantization parameters for tensor:"/wavlm/encoder/layers.5/attention/Transpose_1_output_0" not specified
+2026-12-07 19:16:05,841 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.5/attention/MatMul_3]
+2026-12-07 19:16:05,841 Ignore MatMul due to non constant B: /[/wavlm/encoder/layers.5/attention/MatMul_4]
+2026-12-07 19:16:05,842 Quantization parameters for tensor:"/wavlm/encoder/layers.5/attention/Reshape_7_output_0" not specified
+2026-12-07 19:16:05,850 Quantization parameters for tensor:"/wavlm/encoder/layers.5/layer_norm/LayerNormalization_output_0" not specified
+2026-12-07 19:16:05,880 Quantization parameters for tensor:"/wavlm/encoder/layers.5/feed_forward/intermediate_act_fn/Mul_1_output_0" not specified
+2026-12-07 19:16:05,911 Quantization parameters for tensor:"/head/Div_output_0" not specified
+2026-12-07 19:16:05,914 Quantization parameters for tensor:"/head/mlp/mlp.1/Relu_output_0" not specified
+Loading weights:   0%|          | 0/248 [00:00<?, ?it/s]Loading weights: 100%|██████████| 248/248 [00:00<00:00, 13053.41it/s]
+2026-12-07 19:18:13,223 torch_fp32: UAR clean 0.723, telephone 0.719, 219 ms/clip
+2026-12-07 19:19:40,637 onnx_fp32: UAR clean 0.723, telephone 0.719, 168 ms/clip
+2026-12-07 19:20:56,249 onnx_int8: UAR clean 0.742, telephone 0.688, 148 ms/clip

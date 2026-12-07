@@ -1,0 +1,9 @@
+.venv/
+data/
+mlruns/
+mlflow.db
+__pycache__/
+.pytest_cache/
+artifacts/*.onnx
+artifacts/*.onnx.data
+artifacts/*.pt

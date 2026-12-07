@@ -1,0 +1,66 @@
+{
+ "layer": 6,
+ "encoder_layers_total": 12,
+ "test_actors": [
+  1,
+  2,
+  13,
+  14
+ ],
+ "test_clips": 240,
+ "mean_clip_seconds": 3.6362932291666668,
+ "threads": 4,
+ "uncut_encoder_torch_latency_ms": 306.54139991384,
+ "variants": {
+  "torch_fp32": {
+   "clean": {
+    "uar": 0.72265625,
+    "macro_f1": 0.7138774365386995,
+    "accuracy": 0.725,
+    "latency_ms_median": 218.59914995729923,
+    "latency_ms_p95": 325.61915494734404
+   },
+   "telephone": {
+    "uar": 0.71875,
+    "macro_f1": 0.7208692491540266,
+    "accuracy": 0.725,
+    "latency_ms_median": 213.82160007487983,
+    "latency_ms_p95": 259.7624600166455
+   }
+  },
+  "onnx_fp32": {
+   "clean": {
+    "uar": 0.72265625,
+    "macro_f1": 0.7138774365386995,
+    "accuracy": 0.725,
+    "latency_ms_median": 168.19314996246248,
+    "latency_ms_p95": 234.7051150281913
+   },
+   "telephone": {
+    "uar": 0.71875,
+    "macro_f1": 0.7208692491540266,
+    "accuracy": 0.725,
+    "latency_ms_median": 173.2575501082465,
+    "latency_ms_p95": 237.30258516734452
+   },
+   "size_mb": 198.785964012146
+  },
+  "onnx_int8": {
+   "clean": {
+    "uar": 0.7421875,
+    "macro_f1": 0.7344965628451083,
+    "accuracy": 0.7375,
+    "latency_ms_median": 147.87509990856051,
+    "latency_ms_p95": 218.55374493170527
+   },
+   "telephone": {
+    "uar": 0.6875,
+    "macro_f1": 0.684239179880956,
+    "accuracy": 0.6958333333333333,
+    "latency_ms_median": 149.87644995562732,
+    "latency_ms_p95": 213.9132850104943
+   },
+   "size_mb": 75.72804641723633
+  }
+ }
+}

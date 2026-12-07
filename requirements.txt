@@ -1,0 +1,12 @@
+torch>=2.2
+transformers>=4.40
+numpy
+scipy
+scikit-learn
+lightgbm
+soundfile
+mlflow
+onnx
+onnxruntime
+onnxscript
+pytest
