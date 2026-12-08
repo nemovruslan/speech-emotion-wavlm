@@ -69,6 +69,7 @@ python -m ser.features --condition telephone
 python -m ser.train                             # all experiments, logged to MLflow
 python -m ser.export_onnx                       # layer cut, ONNX, int8, latency report
 python -m ser.predict path/to/clip.wav          # inference with ONNX Runtime only
+streamlit run src/ser/app.py                    # web UI: sample, upload or microphone
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 pytest
 ```
@@ -86,6 +87,7 @@ Inference image without PyTorch: `docker build -t ser . && docker run --rm -v "$
 | `src/ser/train.py` | experiments with MLflow tracking |
 | `src/ser/export_onnx.py` | ONNX export, quantization, accuracy and latency comparison |
 | `src/ser/predict.py` | inference CLI |
+| `src/ser/app.py` | Streamlit UI: clean vs telephone side by side (`run_ui.bat` on Windows) |
 | `tests/` | unit tests |
 
 ## Limitations and next steps

@@ -45,9 +45,10 @@ def build_manifest(root: Path) -> list[Clip]:
     return clips
 
 
-def load_audio(path: Path, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
-    """Mono float32 waveform at the target sample rate."""
-    wave, sr = sf.read(str(path), dtype="float32", always_2d=True)
+def load_audio(source, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
+    """Mono float32 waveform at the target sample rate; source is a path or a binary file object."""
+    target = source if hasattr(source, "read") else str(source)
+    wave, sr = sf.read(target, dtype="float32", always_2d=True)
     wave = wave.mean(axis=1)
     if sr != sample_rate:
         g = gcd(sr, sample_rate)
