@@ -1,10 +1,12 @@
 .venv/
-data/
+data/*
+!data/demo/
 mlruns/
 mlflow.db
 __pycache__/
 .pytest_cache/
 artifacts/*.onnx
+!artifacts/emotion_int8.onnx
 artifacts/*.onnx.data
 artifacts/*.pt
 artifacts/*.log
