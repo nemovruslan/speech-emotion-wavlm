@@ -1,0 +1,43 @@
+{
+ "features": [
+  "age",
+  "female",
+  "lead_days",
+  "weekday",
+  "sms",
+  "welfare",
+  "hypertension",
+  "diabetes",
+  "alcoholism",
+  "disability",
+  "prior_visits",
+  "prior_noshows",
+  "prior_noshow_rate"
+ ],
+ "train_rows": 75275,
+ "test_rows": 35241,
+ "test_from": "2016-05-30",
+ "test_days": 8,
+ "results": {
+  "logistic_regression": {
+   "roc_auc": 0.6868523381782357,
+   "pr_auc": 0.30777742657320256,
+   "base_rate": 0.18549416872392951,
+   "recall_at_top20": 0.34541838763959004
+  },
+  "lightgbm": {
+   "roc_auc": 0.7488477070492654,
+   "pr_auc": 0.3735438165743594,
+   "base_rate": 0.18549416872392951,
+   "recall_at_top20": 0.38733363928407527
+  },
+  "lightgbm_balanced": {
+   "roc_auc": 0.7485550318664582,
+   "pr_auc": 0.37443485451984915,
+   "base_rate": 0.18549416872392951,
+   "recall_at_top20": 0.3894752944775891
+  }
+ },
+ "ui_model": "lightgbm",
+ "base_rate": 0.20188027073003004
+}

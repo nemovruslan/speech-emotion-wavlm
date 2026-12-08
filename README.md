@@ -1,5 +1,21 @@
 # Speech emotion recognition with WavLM, built for CPU
 
+**Demo app: a clinic call assistant** (`run_ui.bat` or `streamlit run src/ser/app.py`, Ukrainian / English UI):
+
+- *Call analysis*: Whisper transcribes a patient's call into timed phrases, the compressed WavLM model rates
+  the tone of voice of every phrase, a lexicon in five languages (uk, ru, en, pl, de) finds signs of critical
+  conditions (chest pain, breathlessness, stroke signs, bleeding, loss of consciousness, suicidal thoughts,
+  severe allergy, high fever); words and voice are fused into a routine / attention / doctor-needed alert
+  with reasons and advice for the operator. Phones, dates, e-mails and long numbers are masked
+  (`src/ser/call.py`).
+- *Will the patient come*: no-show risk with LightGBM on 110k public appointments, with per-patient
+  factor contributions (`src/ser/noshow.py`, results below).
+- *Voice emotions*: one clip, clean vs simulated telephone line.
+
+Demo calls are synthesised with Windows text-to-speech (`python -m ser.demo_calls`); the tone of a
+synthetic voice is not rated, because the emotion model has never heard one.
+
+
 Emotion recognition from speech on top of a frozen [WavLM](https://huggingface.co/microsoft/wavlm-base-plus)
 encoder, with the questions that matter for a call-centre setting:
 
@@ -56,6 +72,22 @@ the file 2.6 times smaller and changes UAR by ±0.03 on this small test set (240
 one clip is 0.4 points). Overall: 4.7 times smaller and 2.1 times faster than the full
 encoder, about 25 times faster than real time on a 4-core CPU.
 
+### No-show prediction
+
+Data: Medical Appointment No Shows (OpenML 43439, CC BY-NC-SA 4.0), 110,516 appointments, about 20 %
+no-shows. Temporal validation: trained on appointments before 30.05.2016 (75,275), tested on the last
+8 appointment days (35,241). Patient history counts only appointments that had already taken place when
+the new one was booked (tested in `tests/test_noshow.py`).
+
+| Model | ROC-AUC | PR-AUC (base rate 0.186) | No-shows caught in the riskiest 20 % |
+|---|---|---|---|
+| Logistic regression, balanced | 0.687 | 0.308 | 35 % |
+| LightGBM | **0.749** | 0.374 | 39 % |
+| LightGBM, class-weighted | 0.749 | 0.374 | 39 % |
+
+Class weighting does not change the ranking; the unweighted model is kept because its probabilities
+stay calibrated for the UI.
+
 ## Reproduce
 
 ```bash
@@ -69,6 +101,8 @@ python -m ser.features --condition telephone
 python -m ser.train                             # all experiments, logged to MLflow
 python -m ser.export_onnx                       # layer cut, ONNX, int8, latency report
 python -m ser.predict path/to/clip.wav          # inference with ONNX Runtime only
+python -m ser.noshow                           # no-show model (data: OpenML 43439 -> data/raw/noshow/noshow.arff)
+python -m ser.demo_calls                       # synthetic demo calls (Windows TTS)
 streamlit run src/ser/app.py                    # web UI: sample, upload or microphone
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 pytest
@@ -87,7 +121,10 @@ Inference image without PyTorch: `docker build -t ser . && docker run --rm -v "$
 | `src/ser/train.py` | experiments with MLflow tracking |
 | `src/ser/export_onnx.py` | ONNX export, quantization, accuracy and latency comparison |
 | `src/ser/predict.py` | inference CLI |
-| `src/ser/app.py` | Streamlit UI: clean vs telephone side by side (`run_ui.bat` on Windows) |
+| `src/ser/app.py` | Streamlit UI, Ukrainian / English (`run_ui.bat` on Windows) |
+| `src/ser/call.py` | call analysis: Whisper phrases, tone of voice, warning words, PII masking, alert |
+| `src/ser/noshow.py` | no-show prediction with temporal validation |
+| `src/ser/demo_calls.py`, `tools/tts_lines.ps1` | synthetic demo calls |
 | `tests/` | unit tests |
 
 ## Limitations and next steps
