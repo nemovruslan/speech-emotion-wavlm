@@ -1,9 +1,10 @@
 # Runtime packages of the web UI only (Streamlit Community Cloud reads the file next to app.py).
 # Training and export need the full list in the repository root.
-torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl ; python_version == "3.10"
-torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; python_version == "3.11"
-torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; python_version == "3.12"
-torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; python_version == "3.13"
+# CPU PyTorch for x86-64; on other platforms install it beforehand (see Dockerfile.ui).
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl ; python_version == "3.10" and platform_machine == "x86_64"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; python_version == "3.11" and platform_machine == "x86_64"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; python_version == "3.12" and platform_machine == "x86_64"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; python_version == "3.13" and platform_machine == "x86_64"
 transformers==5.19.0
 streamlit==1.59.0
 onnxruntime==1.23.2

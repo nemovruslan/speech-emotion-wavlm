@@ -1,0 +1,33 @@
+# Web UI image: Streamlit, ONNX Runtime voice model, Whisper on CPU (linux/amd64 and linux/arm64).
+#   docker build -f Dockerfile.ui -t clinic-call-assistant .
+#   docker run -d -p 8501:8501 clinic-call-assistant
+FROM python:3.11-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libsndfile1 libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 1000 user
+USER user
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH \
+    HF_HOME=/home/user/.cache/huggingface \
+    PYTHONUNBUFFERED=1
+WORKDIR /home/user/app
+
+# CPU-only PyTorch first, so pip does not pull the CUDA build from PyPI.
+RUN pip install --no-cache-dir --user torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+COPY --chown=user src/ser/requirements.txt requirements.txt
+RUN pip install --no-cache-dir --user -r requirements.txt
+
+# Whisper is downloaded at build time, so the first call does not wait for it.
+RUN python -c "from transformers import pipeline; pipeline('automatic-speech-recognition', model='openai/whisper-small', device='cpu')"
+
+COPY --chown=user .streamlit .streamlit
+COPY --chown=user src src
+COPY --chown=user artifacts/emotion_int8.onnx artifacts/labels.json artifacts/noshow_lgbm.txt artifacts/noshow_report.json artifacts/
+COPY --chown=user data/demo data/demo
+
+EXPOSE 8501
+CMD ["streamlit", "run", "src/ser/app.py", "--server.port", "8501", "--server.address", "0.0.0.0", \
+     "--server.headless", "true", "--browser.gatherUsageStats", "false"]

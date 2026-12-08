@@ -1,5 +1,6 @@
 .venv
-data
+data/raw
+data/features
 mlruns
 mlflow.db
 .git
