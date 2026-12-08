@@ -10,6 +10,9 @@
   (`src/ser/call.py`).
 - *Will the patient come*: no-show risk with LightGBM on 110k public appointments, with per-patient
   factor contributions (`src/ser/noshow.py`, results below).
+- *From call to forecast*: rules find the patient's age and the agreed visit date in the transcript
+  ("I am 62", "in three weeks, on Friday", "на 18 грудня"); the call tab shows the no-show risk for
+  that appointment and fills the forecast form (`src/ser/booking.py`).
 - *Voice emotions*: one clip, clean vs simulated telephone line.
 
 Demo calls are synthesised with Windows text-to-speech (`python -m ser.demo_calls`); the tone of a
@@ -124,6 +127,7 @@ Inference image without PyTorch: `docker build -t ser . && docker run --rm -v "$
 | `src/ser/app.py` | Streamlit UI, Ukrainian / English (`run_ui.bat` on Windows) |
 | `src/ser/call.py` | call analysis: Whisper phrases, tone of voice, warning words, PII masking, alert |
 | `src/ser/noshow.py` | no-show prediction with temporal validation |
+| `src/ser/booking.py` | age and visit date from a call transcript (uk, en, ru rules) |
 | `src/ser/demo_calls.py`, `tools/tts_lines.ps1` | synthetic demo calls |
 | `tests/` | unit tests |
 

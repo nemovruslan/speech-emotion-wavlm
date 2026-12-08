@@ -1,7 +1,7 @@
 """Synthetic demo calls for the UI (English text-to-speech, Windows only).
 
-Two short operator/patient dialogues: a routine booking and a call with signs
-of a critical condition. Speech is synthetic and neutral in tone, so these
+Short operator/patient dialogues: two bookings (next week; in three weeks, with
+the patient's age) and a call with signs of a critical condition. Speech is synthetic and neutral in tone, so these
 calls exercise the transcript side of the analysis; the voice side is better
 tried with real recordings or the microphone. Each call is passed through the
 simulated telephone channel.
@@ -28,6 +28,12 @@ CALLS = {
                   "My phone number is plus 380 67 123 45 67."),
         (OPERATOR, "Of course. Is Tuesday at ten in the morning convenient?"),
         (PATIENT, "Yes, Tuesday works for me. Thank you very much."),
+    ],
+    "long_booking": [
+        (OPERATOR, "Good morning, City Clinic, how can I help you?"),
+        (PATIENT, "Hello. I would like to book a visit to a cardiologist. I am 62 years old."),
+        (OPERATOR, "The nearest free appointment is in three weeks, on Friday at ten in the morning."),
+        (PATIENT, "That is fine, please book it. Thank you."),
     ],
     "urgent_symptoms": [
         (OPERATOR, "Good afternoon, City Clinic."),

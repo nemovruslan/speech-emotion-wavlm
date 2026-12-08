@@ -26,6 +26,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ser.augment import telephone                                          # noqa: E402
+from ser.booking import extract_booking                                    # noqa: E402
 from ser.call import ASR_MODEL, RED_FLAGS, analyse, mask_pii               # noqa: E402
 from ser.data import EMOTIONS, SAMPLE_RATE, load_audio, parse_name         # noqa: E402
 
@@ -65,7 +66,12 @@ FEATURE_NAMES = {
 WEEKDAYS = (("Понеділок", "Monday"), ("Вівторок", "Tuesday"), ("Середа", "Wednesday"),
             ("Четвер", "Thursday"), ("П'ятниця", "Friday"), ("Субота", "Saturday"))
 DEMO_CALLS = {"urgent_symptoms": ("🚨 Тривожний дзвінок", "🚨 Urgent call"),
-              "routine_booking": ("📅 Звичайний запис", "📅 Routine booking")}
+              "routine_booking": ("📅 Звичайний запис", "📅 Routine booking"),
+              "long_booking": ("🗓 Запис через три тижні", "🗓 Booking in three weeks")}
+SUNDAY = ("Неділя", "Sunday")
+NS_DEFAULTS = {"age": 34, "female": 1, "lead_days": 14, "weekday": 0, "sms": 0, "welfare": 0, "hypertension": 0,
+               "diabetes": 0, "alcoholism": 0, "disability": 0, "prior_visits": 0, "prior_noshows": 0,
+               "prior_noshow_rate": -1.0}
 PHRASES = {1: "Kids are talking by the door.", 2: "Dogs are sitting by the door."}
 
 TEXT = {
@@ -266,6 +272,17 @@ TEXT = {
     "how_pipe": ("Шлях одного дзвінка", "The path of one call"),
     "how_models": ("Три моделі", "Three models"),
     "how_more": ("Докладніше: дані, перевірка, обмеження", "More: data, validation, limitations"),
+    "bk_title": ("Запис на прийом із цієї розмови", "Appointment heard in this call"),
+    "bk_age": ("Вік: {}", "Age: {}"),
+    "bk_date": ("Прийом: {date}, {wd}", "Visit: {date}, {wd}"),
+    "bk_lead": ("До прийому, днів: {}", "Days until the visit: {}"),
+    "bk_note": ("Вік і дату знайдено в розшифровці правилами; решта полів — типові значення (жінка, без "
+                "історії відвідувань, без SMS). Уточнити їх можна у формі.",
+                "Age and date were found in the transcript by rules; the other fields are defaults (female, no "
+                "visit history, no SMS). Refine them in the form."),
+    "bk_fill": ("📋 Заповнити форму «Чи прийде пацієнт»", "📋 Fill the “Will the patient come” form"),
+    "bk_filled": ("Готово: відкрийте вкладку «Чи прийде пацієнт» — вік і дату вже підставлено.",
+                  "Done: open the “Will the patient come” tab — age and date are already filled in."),
     "foot": ("Демонстраційний проєкт, не медичний виріб. Записи обробляються локально на цьому комп'ютері.",
              "A demonstration project, not a medical device. Recordings are processed locally on this computer."),
 }
@@ -453,6 +470,47 @@ def waveform(res: dict, env: list[float]) -> str:
             f'{zones}{bars}</svg></div><div class="axis">{ticks}</div>')
 
 
+def risk_band(p: float) -> tuple[str, str, str, str]:
+    """Word, colour, tint and advice for a no-show probability."""
+    if p < 0.15:
+        return t("risk_low"), "#16A34A", "#F0FDF4", t("act_low")
+    if p < 0.3:
+        return t("risk_mid"), "#D97706", "#FFFBEB", t("act_mid")
+    return t("risk_high"), "#DC2626", "#FEF2F2", t("act_high")
+
+
+def booking_block(res: dict) -> None:
+    """Age and visit date heard in the call -> no-show risk and a pre-filled form."""
+    model, report = noshow_model()
+    b = extract_booking(" ".join(ph["text"] for ph in res["phrases"]))
+    if model is None or not b.found:
+        return
+    row, chips = dict(NS_DEFAULTS), []
+    if b.age is not None:
+        row["age"] = b.age
+        chips.append(t("bk_age").format(b.age))
+    if b.visit is not None:
+        row["lead_days"], row["weekday"] = min(b.lead_days, 90), min(b.weekday, 5)
+        chips.append(t("bk_date", date=b.visit.strftime("%d.%m.%Y"),
+                       wd=pick(WEEKDAYS[b.weekday] if b.weekday < 6 else SUNDAY).lower()))
+        chips.append(t("bk_lead").format(b.lead_days))
+    p = float(model.predict(np.array([[row[f] for f in report["features"]]], dtype=float))[0])
+    word, colour, tint, act = risk_band(p)
+    html_block(f'<h5 class="sec">📅 {esc(t("bk_title"))}</h5><div class="panel bk"><div>'
+               + "".join(f'<span class="pill" style="color:#3730A3;background:#EEF2FF">{esc(c)}</span> ' for c in chips)
+               + f'<div class="action" style="--c:{colour};background:{tint}">👉 {esc(act)}</div>'
+               f'<div class="muted" style="margin-top:.6rem;font-size:.84rem">{esc(t("bk_note"))}</div></div>'
+               f'<div class="bkrisk"><div class="tag">{esc(t("risk"))}</div><div class="risknum" '
+               f'style="color:{colour};margin-top:.2rem">{p:.0%}</div><div class="riskword"><span '
+               f'style="background:{colour}">{esc(word)}</span></div></div></div>')
+    if st.button(t("bk_fill"), key="bk_fill"):
+        # a new version re-creates the form widgets, so they pick up these values as defaults
+        st.session_state["ns_prefill"] = {"age": row["age"], "lead_days": row["lead_days"]}
+        st.session_state["ns_wd_value"] = row["weekday"]
+        st.session_state["ns_version"] = st.session_state.get("ns_version", 0) + 1
+        st.success(t("bk_filled"))
+
+
 def render_call(res: dict, mask: bool, env: list[float]) -> None:
     level = res["level"]
     chips = []
@@ -502,6 +560,7 @@ def render_call(res: dict, mask: bool, env: list[float]) -> None:
                     f'<span>{emo}</span><span class="tx">{text}</span></div>')
     html_block(f'<h5 class="sec">{esc(t("transcript"))}</h5><div class="panel">{"".join(rows)}</div>')
     st.caption(t("voice_note") if res.get("voice", True) else t("demo_note"))
+    booking_block(res)
 
     export = dict(res)
     if mask:
@@ -585,7 +644,8 @@ def noshow_tab() -> None:
     left, right = st.columns([1, 1.15], gap="large")
     with left:
         html_block(f'<h5 class="sec">👤 {esc(t("ns_patient"))}</h5>')
-        age = st.slider(t("age"), 0, 100, 34, key="ns_age")
+        pre, ver = st.session_state.get("ns_prefill", {}), st.session_state.get("ns_version", 0)
+        age = st.slider(t("age"), 0, 100, pre.get("age", NS_DEFAULTS["age"]), key=f"ns_age_{ver}")
         # option labels are translated, so the widget is re-created per language and keeps its value
         sex = st.radio(t("sex"), ["f", "m"], format_func=t, horizontal=True, key=f"ns_sex_{lang()}",
                        index=["f", "m"].index(st.session_state.get("ns_sex_value", "f")))
@@ -594,9 +654,9 @@ def noshow_tab() -> None:
         conds = st.pills(t("conditions"), ["hypertension", "diabetes", "alcoholism", "disability"],
                          selection_mode="multi", format_func=t, key="ns_conds") or []
         html_block(f'<h5 class="sec">📅 {esc(t("ns_visit"))}</h5>')
-        lead = st.slider(t("lead"), 0, 90, 14, key="ns_lead")
+        lead = st.slider(t("lead"), 0, 90, pre.get("lead_days", NS_DEFAULTS["lead_days"]), key=f"ns_lead_{ver}")
         weekday = st.selectbox(t("weekday"), range(6), format_func=lambda d: pick(WEEKDAYS[d]),
-                               key=f"ns_wd_{lang()}", index=st.session_state.get("ns_wd_value", 0))
+                               key=f"ns_wd_{lang()}_{ver}", index=st.session_state.get("ns_wd_value", 0))
         st.session_state["ns_wd_value"] = weekday
         sms = st.checkbox(t("sms"), key="ns_sms")
         html_block(f'<h5 class="sec">🗂 {esc(t("ns_history"))}</h5>')
@@ -616,12 +676,7 @@ def noshow_tab() -> None:
     base = report["base_rate"]
 
     with right:
-        if p < 0.15:
-            word, colour, tint, act = t("risk_low"), "#16A34A", "#F0FDF4", t("act_low")
-        elif p < 0.3:
-            word, colour, tint, act = t("risk_mid"), "#D97706", "#FFFBEB", t("act_mid")
-        else:
-            word, colour, tint, act = t("risk_high"), "#DC2626", "#FEF2F2", t("act_high")
+        word, colour, tint, act = risk_band(p)
         html_block(f'<div class="card" style="--c:{colour}"><div class="tag">{esc(t("risk"))}</div>{gauge(p, base)}'
                    f'<div class="risknum" style="color:{colour}">{p:.0%}</div>'
                    f'<div class="riskword"><span style="background:{colour}">{esc(word)}</span></div>'

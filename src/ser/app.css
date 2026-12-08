@@ -199,3 +199,10 @@ mark {background: #FECACA; color: #7F1D1D; padding: .05rem .25rem; border-radius
 /* factors: more room for the bars, one-line legend */
 .factor {grid-template-columns: 9.5rem 1fr;}
 .dvl {font-size: .7rem; letter-spacing: 0; white-space: nowrap; text-transform: none;}
+
+/* appointment heard in the call */
+.bk {display: grid; grid-template-columns: 1fr auto; gap: 1.4rem; align-items: center;}
+.bk .pill {font-size: .92rem; padding: .25rem .8rem; margin-bottom: .3rem;}
+.bkrisk {text-align: center; padding: .4rem 1.2rem; border-left: 1px solid var(--line); min-width: 150px;}
+.bkrisk .tag {font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--mut); font-weight: 800;}
+@media (max-width: 760px) {.bk {grid-template-columns: 1fr;} .bkrisk {border-left: 0;}}
