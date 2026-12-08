@@ -1,5 +1,8 @@
 # Speech emotion recognition with WavLM, built for CPU
 
+**Live demo: https://clinic-call-assistant.streamlit.app** (free hosting: the app sleeps when idle and
+takes a minute or two to wake up).
+
 **Demo app: a clinic call assistant** (`run_ui.bat` or `streamlit run src/ser/app.py`, Ukrainian / English UI):
 
 - *Call analysis*: Whisper transcribes a patient's call into timed phrases, the compressed WavLM model rates

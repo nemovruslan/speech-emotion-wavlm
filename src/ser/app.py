@@ -12,6 +12,7 @@ Run:  streamlit run src/ser/app.py      (from the project root; run_ui.bat on Wi
 """
 from __future__ import annotations
 
+import base64
 import html
 import io
 import json
@@ -262,7 +263,7 @@ TEXT = {
         "A demonstration project, not a medical device. The voice model was trained on acted English phrases "
         "(RAVDESS); the no-show data comes from Brazil, 2016. The warning-word lexicon is a transparent "
         "baseline; in a real system an audio + text model trained on labelled calls replaces it."),
-    "badge": ("Демо · працює локально на процесорі", "Demo · runs locally on CPU"),
+    "badge": ("Демо · працює на процесорі, без відеокарти", "Demo · runs on CPU, no GPU"),
     "kpi_langs": ("мов, якими шукаємо тривожні ознаки", "languages of the warning-sign lexicon"),
     "kpi_uar": ("точність емоцій на телефонному звуці (UAR)", "emotion recall on phone audio (UAR)"),
     "kpi_size": ("голосова модель після стиснення", "voice model after compression"),
@@ -283,8 +284,8 @@ TEXT = {
     "bk_fill": ("📋 Заповнити форму «Чи прийде пацієнт»", "📋 Fill the “Will the patient come” form"),
     "bk_filled": ("Готово: відкрийте вкладку «Чи прийде пацієнт» — вік і дату вже підставлено.",
                   "Done: open the “Will the patient come” tab — age and date are already filled in."),
-    "foot": ("Демонстраційний проєкт, не медичний виріб. Записи обробляються локально на цьому комп'ютері.",
-             "A demonstration project, not a medical device. Recordings are processed locally on this computer."),
+    "foot": ("Демонстраційний проєкт, не медичний виріб. Записи обробляються в пам'яті застосунку й не зберігаються.",
+             "A demonstration project, not a medical device. Recordings are processed in the app's memory and are not stored."),
 }
 
 HOW_STEPS = (
@@ -343,6 +344,13 @@ def wav_bytes(wave: np.ndarray) -> bytes:
     buf = io.BytesIO()
     sf.write(buf, wave, SAMPLE_RATE, format="WAV")
     return buf.getvalue()
+
+
+def audio_player(data: bytes) -> None:
+    """Player with the audio inside the page, so playback does not depend on the media endpoint
+    (it answers 500 for WAV files on Streamlit Community Cloud)."""
+    b64 = base64.b64encode(data).decode("ascii")
+    st.html(f'<audio controls preload="metadata" style="width:100%" src="data:audio/wav;base64,{b64}"></audio>')
 
 
 def read_wave(data: bytes, max_s: float) -> np.ndarray | None:
@@ -586,7 +594,7 @@ def call_tab() -> None:
                                         format_func=lambda k: pick(DEMO_CALLS[k]),
                                         label_visibility="collapsed") or demos[0]
             data = (DEMO / f"{name}.wav").read_bytes()
-            st.audio(data, format="audio/wav")
+            audio_player(data)
     elif source == "upload":
         f = st.file_uploader(t("upload_call"), type=["wav", "flac", "ogg", "mp3"], key="call_file")
         data = f.getvalue() if f else None
@@ -747,7 +755,7 @@ def emotion_card(tag: str, wave: np.ndarray, truth: str | None) -> None:
                f'<div style="margin-top:.8rem">{bars}</div>'
                f'<div class="muted" style="margin-top:.5rem;font-size:.8rem">'
                f'⚡ {esc(t("timing", s=len(wave) / SAMPLE_RATE, ms=ms))}</div></div>')
-    st.audio(wav_bytes(wave), format="audio/wav")
+    audio_player(wav_bytes(wave))
 
 
 def lab_tab() -> None:
