@@ -256,65 +256,44 @@ TEXT = {
         "A demonstration project, not a medical device. The voice model was trained on acted English phrases "
         "(RAVDESS); the no-show data comes from Brazil, 2016. The warning-word lexicon is a transparent "
         "baseline; in a real system an audio + text model trained on labelled calls replaces it."),
+    "badge": ("Демо · працює локально на процесорі", "Demo · runs locally on CPU"),
+    "kpi_langs": ("мов, якими шукаємо тривожні ознаки", "languages of the warning-sign lexicon"),
+    "kpi_uar": ("точність емоцій на телефонному звуці (UAR)", "emotion recall on phone audio (UAR)"),
+    "kpi_size": ("голосова модель після стиснення", "voice model after compression"),
+    "kpi_auc": ("ROC-AUC прогнозу неявки", "ROC-AUC of the no-show forecast"),
+    "leg_flag": ("тривожні слова", "warning words"),
+    "leg_speech": ("мовлення", "speech"),
+    "how_pipe": ("Шлях одного дзвінка", "The path of one call"),
+    "how_models": ("Три моделі", "Three models"),
+    "how_more": ("Докладніше: дані, перевірка, обмеження", "More: data, validation, limitations"),
     "foot": ("Демонстраційний проєкт, не медичний виріб. Записи обробляються локально на цьому комп'ютері.",
              "A demonstration project, not a medical device. Recordings are processed locally on this computer."),
 }
 
-CSS = """
-<style>
-.block-container {max-width: 1000px; padding-top: 2rem;}
-.hero h1 {font-size: 2.2rem; margin: 0 0 .25rem 0; line-height: 1.15;}
-.hero p {color: #5B6475; font-size: 1.03rem; margin: 0;}
-.muted {color: #6B7280; font-size: .92rem;}
-.alert {border-radius: 16px; padding: 1.1rem 1.3rem; margin: .6rem 0 1rem 0; border: 1px solid;}
-.alert .t {font-size: 1.6rem; font-weight: 800; line-height: 1.2;}
-.alert .a {font-size: 1.02rem; margin-top: .35rem; color: #1F2937;}
-.chips {margin-top: .55rem;}
-.chip {display: inline-block; padding: .18rem .65rem; border-radius: 999px; font-size: .85rem;
-       margin: .15rem .3rem .15rem 0; background: #fff; border: 1px solid #E5E7EB;}
-.stats {display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1rem;}
-.stat {background: #fff; border-radius: 12px; padding: .6rem .8rem; box-shadow: 0 1px 6px rgba(30,41,59,.06);}
-.stat .k {font-size: .78rem; color: #8A94A6; text-transform: uppercase; letter-spacing: .04em;}
-.stat .v {font-size: 1.25rem; font-weight: 700;}
-.tl {display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: #E9ECF2; margin: .3rem 0 .2rem 0;}
-.tl div {height: 100%; display: flex; align-items: center; justify-content: center; font-size: .8rem;
-         color: #fff; border-right: 2px solid #F6F7FB;}
-.tl .gap {background: transparent;}
-.legend {font-size: .8rem; color: #6B7280; margin-bottom: 1rem;}
-.legend span {margin-right: .8rem;}
-.row {display: grid; grid-template-columns: 3.6rem 9.5rem 1fr; gap: .6rem; align-items: baseline;
-      padding: .55rem .2rem; border-bottom: 1px solid #ECEFF5;}
-.row .tm {color: #8A94A6; font-variant-numeric: tabular-nums; font-size: .88rem;}
-.row .em {font-size: .88rem; font-weight: 600;}
-.row .tx {font-size: .98rem;}
-.row.flag {background: #FEF2F2; border-radius: 8px;}
-mark {background: #FECACA; color: #7F1D1D; padding: 0 .15rem; border-radius: 4px; font-weight: 600;}
-.card {background: #fff; border-radius: 18px; padding: 1.2rem 1.3rem 1rem 1.3rem;
-       box-shadow: 0 2px 14px rgba(30,41,59,.08); border-top: 6px solid var(--c); margin-bottom: .7rem;}
-.card .tag {font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: #8A94A6;}
-.card .main {display: flex; align-items: center; gap: .9rem; margin: .3rem 0 .2rem 0;}
-.card .emoji {font-size: 3rem; line-height: 1;}
-.card .name {font-size: 1.8rem; font-weight: 800; color: var(--c); line-height: 1.1;}
-.card .conf {color: #5B6475; font-size: .95rem;}
-.verdict {display: inline-block; margin-top: .4rem; padding: .15rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 600;}
-.verdict.ok {background: #DCFCE7; color: #166534;}
-.verdict.bad {background: #FEE2E2; color: #991B1B;}
-.bar {display: grid; grid-template-columns: 9rem 1fr 3rem; align-items: center; gap: .5rem; font-size: .9rem; margin: .2rem 0;}
-.bar .track {background: #EEF1F6; border-radius: 999px; height: 9px; overflow: hidden;}
-.bar .fill {height: 100%; border-radius: 999px;}
-.bar .pct {text-align: right; color: #5B6475; font-variant-numeric: tabular-nums;}
-.risk {font-size: 3rem; font-weight: 800; line-height: 1;}
-.gauge {height: 14px; border-radius: 999px; background: linear-gradient(90deg, #22C55E 0%, #F59E0B 45%, #EF4444 100%);
-        position: relative; margin: .8rem 0 .3rem 0;}
-.gauge .pin {position: absolute; top: -6px; width: 4px; height: 26px; background: #111827; border-radius: 2px;}
-.gauge .avg {position: absolute; top: -3px; width: 2px; height: 20px; background: #fff; opacity: .9;}
-.factor {display: grid; grid-template-columns: 12rem 1fr; gap: .6rem; align-items: center; font-size: .92rem; margin: .3rem 0;}
-.factor .f {height: 10px; border-radius: 999px;}
-.foot {color: #8A94A6; font-size: .82rem; margin-top: 2rem; border-top: 1px solid #E5E7EB; padding-top: .8rem;}
-@media (max-width: 700px) {.stats {grid-template-columns: repeat(2, 1fr);} .row {grid-template-columns: 3rem 1fr;}
-  .row .tx {grid-column: 1 / -1;} .factor {grid-template-columns: 8rem 1fr;} .hero h1 {font-size: 1.7rem;}}
-</style>
-"""
+HOW_STEPS = (
+    ("📞", ("Дзвінок", "Call"), ("телефонний звук", "phone audio")),
+    ("📝", ("Whisper", "Whisper"), ("мовлення → фрази з часом", "speech → timed phrases")),
+    ("🎭", ("WavLM, 6 шарів", "WavLM, 6 layers"), ("тон голосу кожної фрази", "tone of every phrase")),
+    ("⚠️", ("Словник, 5 мов", "Lexicon, 5 languages"), ("ознаки критичних станів", "signs of critical conditions")),
+    ("🚦", ("Рішення", "Decision"), ("рівень тривоги й порада", "alert level and advice")),
+)
+HOW_MODELS = (   # background, role, name, description, facts
+    ("linear-gradient(135deg,#4338CA,#6366F1)", ("Мовлення в текст", "Speech to text"), "Whisper small",
+     ("Готова модель OpenAI. Розпізнає мовлення десятками мов і ділить розмову на фрази з часом.",
+      "A ready OpenAI model. Recognises speech in dozens of languages and splits the call into timed phrases."),
+     (("244M", ("параметрів", "parameters")), ("CPU", ("без відеокарти", "no GPU needed")))),
+    ("linear-gradient(135deg,#0E7490,#06B6D4)", ("Емоції в голосі", "Voice emotion"), "WavLM + MLP → ONNX int8",
+     ("Нижні 6 шарів WavLM із 12 і власний класифікатор на 8 емоцій, навчений зі звуком телефонної лінії.",
+      "The lower 6 of 12 WavLM layers and a custom 8-emotion classifier trained with phone-line audio."),
+     (("0.73", ("UAR телефоном", "UAR over the phone")), ("76 MB", ("у 4,7 раза менша", "4.7× smaller")),
+      ("×25", ("від реального часу", "faster than real time")))),
+    ("linear-gradient(135deg,#B45309,#F59E0B)", ("Прогноз неявки", "No-show prediction"), "LightGBM",
+     ("Градієнтний бустинг на 110 тис. записів на прийом, перевірка на днях, яких модель не бачила.",
+      "Gradient boosting on 110k appointments, validated on days the model never saw."),
+     (("0.749", ("ROC-AUC", "ROC-AUC")), ("39 %", ("неявок у топ-20 % ризику", "of no-shows in the top 20 %")))),
+)
+
+CSS = "<style>" + Path(__file__).with_name("app.css").read_text("utf-8") + "</style>"
 
 
 # ---------------------------------------------------------------- helpers
@@ -438,57 +417,90 @@ def mmss(s: float) -> str:
     return f"{int(s // 60):02d}:{int(s % 60):02d}"
 
 
-def render_call(res: dict, mask: bool) -> None:
+@st.cache_data(show_spinner=False, max_entries=20)
+def envelope(data: bytes, bins: int = 150) -> list[float]:
+    """Loudness profile of a recording for the waveform picture (0..1 per bin)."""
+    wave = load_audio(io.BytesIO(data))[:MAX_CALL_S * SAMPLE_RATE]
+    edges = np.linspace(0, len(wave), bins + 1).astype(int)
+    rms = np.array([np.sqrt(np.mean(wave[a:b] ** 2)) if b > a else 0.0 for a, b in zip(edges[:-1], edges[1:])])
+    return np.sqrt(rms / max(float(rms.max()), 1e-9)).tolist()
+
+
+def waveform(res: dict, env: list[float]) -> str:
+    """The call as a waveform: bars coloured by the tone of the phrase, warning phrases in red."""
+    phrases, total = res["phrases"], max(res["duration_s"], 1e-6)
+    n, w = len(env), 1000 / len(env)
+
+    def colour(sec: float) -> str:
+        for ph in phrases:
+            if ph["start"] <= sec < ph["end"]:
+                if ph["flags"]:
+                    return "#EF4444"
+                return EMO[ph["emotion"]][1] if ph["emotion"] else "#6366F1"
+        return "#CBD5E1"
+
+    zones = "".join(
+        f'<rect x="{ph["start"] / total * 1000:.1f}" y="0" width="{(ph["end"] - ph["start"]) / total * 1000:.1f}" '
+        f'height="120" rx="8" fill="#EF4444" opacity=".1"></rect>' for ph in phrases if ph["flags"])
+    bars = "".join(
+        f'<rect class="wb" x="{i * w + w * .2:.1f}" y="{60 - max(3.0, v * 100) / 2:.1f}" width="{w * .6:.1f}" '
+        f'height="{max(3.0, v * 100):.1f}" rx="{w * .3:.1f}" fill="{colour((i + .5) / n * total)}" '
+        f'style="animation-delay:{i * 5}ms"></rect>' for i, v in enumerate(env))
+    marks = "".join(f'<span class="wm" style="left:{(ph["start"] + ph["end"]) / 2 / total * 100:.1f}%">⚠️</span>'
+                    for ph in phrases if ph["flags"])
+    ticks = "".join(f"<span>{mmss(total * k / 4)}</span>" for k in range(5))
+    return (f'<div class="wavebox">{marks}<svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none">'
+            f'{zones}{bars}</svg></div><div class="axis">{ticks}</div>')
+
+
+def render_call(res: dict, mask: bool, env: list[float]) -> None:
     level = res["level"]
-    colour, bg, icon = LEVELS[level]
     chips = []
     for kind, key in res["reasons"]:
         if kind == "flag":
             chips.append(f'<span class="chip">⚠ {esc(RED_FLAGS[key][1 + lang()])}</span>')
         else:
             chips.append(f'<span class="chip">{EMO[key][0]} {esc(t("voice_reason").format(emo_name(key).lower()))}</span>')
-    why = f'<div class="chips"><b>{t("why")}</b> {"".join(chips)}</div>' if chips else ""
-    html_block(f'<div class="alert" style="background:{bg};border-color:{colour}33">'
-               f'<div class="t" style="color:{colour}">{icon} {esc(t(f"lvl{level}"))}</div>'
-               f'<div class="a">{esc(t(f"adv{level}"))}</div>{why}</div>')
+    why = f'<div class="chips">{"".join(chips)}</div>' if chips else ""
+    html_block(f'<div class="alert l{level}"><div class="ico">{("✅", "⚠️", "🚨")[level]}</div><div>'
+               f'<div class="t">{esc(t(f"lvl{level}"))}</div><div class="a">{esc(t(f"adv{level}"))}</div>{why}'
+               f'</div></div>')
 
     language = LANG_NAMES.get(res["language"], (res["language"] or "—",) * 2)
-    stats = [(t("stat_dur"), t("sec").format(res["duration_s"])), (t("stat_phr"), str(len(res["phrases"]))),
-             (t("stat_lang"), pick(language) if res["asr"] else "—"),
-             (t("stat_time"), t("sec").format(res["seconds"]))]
+    stats = [("⏱", t("stat_dur"), t("sec").format(res["duration_s"])), ("💬", t("stat_phr"), str(len(res["phrases"]))),
+             ("🌐", t("stat_lang"), pick(language) if res["asr"] else "—"),
+             ("⚡", t("stat_time"), t("sec").format(res["seconds"]))]
     html_block('<div class="stats">' + "".join(
-        f'<div class="stat"><div class="k">{esc(k)}</div><div class="v">{esc(v)}</div></div>' for k, v in stats)
-        + "</div>")
+        f'<div class="stat" style="animation-delay:{i * 70}ms"><div class="i">{ico}</div><div><div class="k">{esc(k)}'
+        f'</div><div class="v">{esc(v)}</div></div></div>' for i, (ico, k, v) in enumerate(stats)) + "</div>")
 
     if not res["asr"]:
         st.info(t("no_asr"))
     phrases = res["phrases"]
-    total = max(res["duration_s"], 1e-6)
-    parts, pos = [], 0.0
-    for ph in phrases:
-        if ph["start"] > pos:
-            parts.append(f'<div class="gap" style="width:{(ph["start"] - pos) / total * 100:.2f}%"></div>')
-        colour_e = EMO[ph["emotion"]][1] if ph["emotion"] else ("#F87171" if ph["flags"] else "#94A3B8")
-        mark = "⚠" if ph["flags"] else ""
-        title = esc(f'{mmss(ph["start"])} {emo_name(ph["emotion"]) if ph["emotion"] else ""}')
-        parts.append(f'<div title="{title}" style="width:{(ph["end"] - ph["start"]) / total * 100:.2f}%;'
-                     f'background:{colour_e}">{mark}</div>')
-        pos = ph["end"]
     used = list(dict.fromkeys(ph["emotion"] for ph in phrases if ph["emotion"]))
-    st.markdown(f"**{t('timeline')}**")
-    html_block(f'<div class="tl">{"".join(parts)}</div><div class="legend">' + "".join(
-        f'<span><span style="color:{EMO[e][1]}">●</span> {esc(emo_name(e))}</span>' for e in used) + "</div>")
+    legend = "".join(f'<span><span style="color:{EMO[e][1]}">●</span> {esc(emo_name(e))}</span>' for e in used)
+    if any(ph["flags"] for ph in phrases):
+        legend += f'<span><span style="color:#EF4444">●</span> ⚠ {esc(t("leg_flag"))}</span>'
+    if not used:
+        legend += f'<span><span style="color:#6366F1">●</span> {esc(t("leg_speech"))}</span>'
+    html_block(f'<h5 class="sec">{esc(t("timeline"))}</h5><div class="panel">{waveform(res, env)}'
+               f'<div class="legend">{legend}</div></div>')
 
-    st.markdown(f"**{t('transcript')}**")
     rows = []
     for ph in phrases:
-        emo = (f'<span style="color:{EMO[ph["emotion"]][1]}">{EMO[ph["emotion"]][0]} {esc(emo_name(ph["emotion"]))}'
-               f' {ph["emotion_p"]:.0%}</span>') if ph["emotion"] else "—"
+        if ph["emotion"]:
+            c = EMO[ph["emotion"]][1]
+            emo = (f'<span class="pill" style="color:{c};background:{c}1F">{EMO[ph["emotion"]][0]} '
+                   f'{esc(emo_name(ph["emotion"]))} {ph["emotion_p"]:.0%}</span>')
+        elif ph["flags"]:
+            emo = f'<span class="pill" style="color:#B91C1C;background:#FEE2E2">⚠ {esc(t("leg_flag"))}</span>'
+        else:
+            emo = '<span class="pill" style="color:#64748B;background:#F1F5F9">—</span>'
         text = highlight(ph["text"], [tuple(s) for s in ph["spans"]], mask) if ph["text"] else \
             f'<span class="muted">{esc(t("no_text"))}</span>'
         rows.append(f'<div class="row{" flag" if ph["flags"] else ""}"><span class="tm">{mmss(ph["start"])}</span>'
-                    f'<span class="em">{emo}</span><span class="tx">{text}</span></div>')
-    html_block("".join(rows))
+                    f'<span>{emo}</span><span class="tx">{text}</span></div>')
+    html_block(f'<h5 class="sec">{esc(t("transcript"))}</h5><div class="panel">{"".join(rows)}</div>')
     st.caption(t("voice_note") if res.get("voice", True) else t("demo_note"))
 
     export = dict(res)
@@ -516,7 +528,6 @@ def call_tab() -> None:
                                         label_visibility="collapsed") or demos[0]
             data = (DEMO / f"{name}.wav").read_bytes()
             st.audio(data, format="audio/wav")
-            st.caption(t("demo_note"))
     elif source == "upload":
         f = st.file_uploader(t("upload_call"), type=["wav", "flac", "ogg", "mp3"], key="call_file")
         data = f.getvalue() if f else None
@@ -531,16 +542,40 @@ def call_tab() -> None:
         mask = st.toggle(t("mask"), value=True, key="mask")
 
     if data is None:
-        st.info(t("empty_call"))
+        html_block(f'<div class="empty"><div class="big">🎧</div><div>{esc(t("empty_call"))}</div></div>')
         return
     if read_wave(data, MAX_CALL_S) is None:
         return
     with st.spinner(t("working")):
         res = analyse_call(data, ASR_LANG[code], voice=source != "demo")
-    render_call(res, mask)
+    render_call(res, mask, envelope(data))
 
 
 # ---------------------------------------------------------------- no-show tab
+def gauge(p: float, base: float) -> str:
+    """Half-circle risk gauge, 0..60 %; the white dot marks the average patient."""
+    top = 0.6
+
+    def pt(f: float) -> tuple[float, float]:
+        a = np.pi * (1 - min(max(f, 0.0), 1.0))
+        return 110 + 90 * np.cos(a), 110 - 90 * np.sin(a)
+
+    def arc(f0: float, f1: float, col: str) -> str:
+        (x0, y0), (x1, y1) = pt(f0), pt(f1)
+        return (f'<path d="M{x0:.1f} {y0:.1f} A90 90 0 0 1 {x1:.1f} {y1:.1f}" stroke="{col}" stroke-width="16" '
+                f'fill="none"></path>')
+
+    bx, by = pt(base / top)
+    return ('<div class="gaugebox"><svg viewBox="0 0 220 126">'
+            + arc(0, .245, "#22C55E") + arc(.255, .495, "#F59E0B") + arc(.505, 1, "#EF4444")
+            + f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="5" fill="#fff" stroke="#0F172A" stroke-width="2.5"></circle>'
+            + f'<g class="needle" style="--a:{180 * min(p / top, 1):.1f}deg"><line x1="110" y1="110" x2="40" y2="110" '
+              'stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"></line></g>'
+              '<circle cx="110" cy="110" r="9" fill="#0F172A"></circle><circle cx="110" cy="110" r="3.5" fill="#fff"></circle>'
+              '<text x="12" y="125" font-size="9" fill="#64748B">0%</text>'
+              '<text x="190" y="125" font-size="9" fill="#64748B">60%+</text></svg></div>')
+
+
 def noshow_tab() -> None:
     model, report = noshow_model()
     if model is None:
@@ -549,17 +584,22 @@ def noshow_tab() -> None:
     st.markdown(f'<p class="muted">{esc(t("ns_intro"))}</p>', unsafe_allow_html=True)
     left, right = st.columns([1, 1.15], gap="large")
     with left:
-        st.markdown(f"**{t('ns_patient')}**")
+        html_block(f'<h5 class="sec">👤 {esc(t("ns_patient"))}</h5>')
         age = st.slider(t("age"), 0, 100, 34, key="ns_age")
-        sex = st.radio(t("sex"), ["f", "m"], format_func=t, horizontal=True, key="ns_sex")
+        # option labels are translated, so the widget is re-created per language and keeps its value
+        sex = st.radio(t("sex"), ["f", "m"], format_func=t, horizontal=True, key=f"ns_sex_{lang()}",
+                       index=["f", "m"].index(st.session_state.get("ns_sex_value", "f")))
+        st.session_state["ns_sex_value"] = sex
         welfare = st.checkbox(t("welfare"), key="ns_welfare")
         conds = st.pills(t("conditions"), ["hypertension", "diabetes", "alcoholism", "disability"],
                          selection_mode="multi", format_func=t, key="ns_conds") or []
-        st.markdown(f"**{t('ns_visit')}**")
+        html_block(f'<h5 class="sec">📅 {esc(t("ns_visit"))}</h5>')
         lead = st.slider(t("lead"), 0, 90, 14, key="ns_lead")
-        weekday = st.selectbox(t("weekday"), range(6), format_func=lambda d: pick(WEEKDAYS[d]), key="ns_wd")
+        weekday = st.selectbox(t("weekday"), range(6), format_func=lambda d: pick(WEEKDAYS[d]),
+                               key=f"ns_wd_{lang()}", index=st.session_state.get("ns_wd_value", 0))
+        st.session_state["ns_wd_value"] = weekday
         sms = st.checkbox(t("sms"), key="ns_sms")
-        st.markdown(f"**{t('ns_history')}**")
+        html_block(f'<h5 class="sec">🗂 {esc(t("ns_history"))}</h5>')
         c1, c2 = st.columns(2)
         visits = c1.number_input(t("prior_visits"), 0, 50, 0, key="ns_visits")
         noshows = c2.number_input(t("prior_noshows"), 0, 50, 0, key="ns_noshows")
@@ -577,32 +617,30 @@ def noshow_tab() -> None:
 
     with right:
         if p < 0.15:
-            word, colour, act = t("risk_low"), "#15803D", t("act_low")
+            word, colour, tint, act = t("risk_low"), "#16A34A", "#F0FDF4", t("act_low")
         elif p < 0.3:
-            word, colour, act = t("risk_mid"), "#B45309", t("act_mid")
+            word, colour, tint, act = t("risk_mid"), "#D97706", "#FFFBEB", t("act_mid")
         else:
-            word, colour, act = t("risk_high"), "#B91C1C", t("act_high")
-        html_block(f'<div class="card" style="--c:{colour}"><div class="tag">{esc(t("risk"))}</div>'
-                   f'<div class="risk" style="color:{colour}">{p:.0%} <span style="font-size:1.3rem">{esc(word)}</span></div>'
-                   f'<div class="gauge"><div class="avg" style="left:{base * 100:.1f}%"></div>'
-                   f'<div class="pin" style="left:calc({min(p, 1) * 100:.1f}% - 2px)"></div></div>'
-                   f'<div class="muted">{esc(t("avg").format(base))}</div>'
-                   f'<div style="margin-top:.7rem;font-size:1.02rem">👉 {esc(act)}</div></div>')
-        st.markdown(f"**{t('factors')}**")
+            word, colour, tint, act = t("risk_high"), "#DC2626", "#FEF2F2", t("act_high")
+        html_block(f'<div class="card" style="--c:{colour}"><div class="tag">{esc(t("risk"))}</div>{gauge(p, base)}'
+                   f'<div class="risknum" style="color:{colour}">{p:.0%}</div>'
+                   f'<div class="riskword"><span style="background:{colour}">{esc(word)}</span></div>'
+                   f'<div class="muted" style="text-align:center">○ {esc(t("avg").format(base))}</div>'
+                   f'<div class="action" style="background:{tint}">👉 {esc(act)}</div></div>')
         order = np.argsort(-np.abs(contrib))[:5]
         scale = max(np.abs(contrib[order]).max(), 1e-6)
-        bars = []
+        bars = [f'<div class="factor" style="border:0;padding:0"><span></span><div class="dvl"><span>↓ {esc(t("down"))}'
+                f'</span><span>{esc(t("up"))} ↑</span></div></div>']
         for k in order:
             c = contrib[k]
             if abs(c) < 0.01:
                 continue
             feat = report["features"][k]
-            name = f"{pick(FEATURE_NAMES[feat])}: {feature_value(feat, row[feat])}"
-            col = "#EF4444" if c > 0 else "#22C55E"
-            bars.append(f'<div class="factor"><span>{"↑" if c > 0 else "↓"} {esc(name)}<br>'
-                        f'<span class="muted">{esc(t("up") if c > 0 else t("down"))}</span></span>'
-                        f'<div class="f" style="width:{abs(c) / scale * 100:.0f}%;background:{col}"></div></div>')
-        html_block("".join(bars))
+            width = f'<i style="width:{abs(c) / scale * 100:.0f}%"></i>'
+            bars.append(f'<div class="factor"><span><b>{esc(pick(FEATURE_NAMES[feat]))}</b><br><span class="muted">'
+                        f'{esc(feature_value(feat, row[feat]))}</span></span><div class="dv"><div class="neg">'
+                        f'{width if c < 0 else ""}</div><div class="pos">{width if c > 0 else ""}</div></div></div>')
+        html_block(f'<h5 class="sec">{esc(t("factors"))}</h5><div class="panel">{"".join(bars)}</div>')
         if sms:
             st.caption(t("sms_note"))
     res = report["results"]
@@ -648,11 +686,12 @@ def emotion_card(tag: str, wave: np.ndarray, truth: str | None) -> None:
         f'<div class="fill" style="width:{probs[k] * 100:.1f}%;background:{EMO[labs[k]][1]}"></div></div>'
         f'<span class="pct">{probs[k] * 100:.0f}%</span></div>' for k in order)
     html_block(f'<div class="card" style="--c:{EMO[top][1]}"><div class="tag">{esc(tag)}</div>'
-               f'<div class="main"><div class="emoji">{EMO[top][0]}</div><div><div class="name">'
-               f'{esc(emo_name(top))}</div><div class="conf">{p:.0%} · {esc(conf)}</div></div></div>{verdict}'
+               f'<div class="main"><div class="ring" style="background:conic-gradient({EMO[top][1]} {p * 360:.0f}deg,'
+               f'#EEF1F6 0)"><div class="in">{EMO[top][0]}</div></div><div><div class="name">'
+               f'{esc(emo_name(top))}</div><div class="conf">{p:.0%} · {esc(conf)}</div>{verdict}</div></div>'
                f'<div style="margin-top:.8rem">{bars}</div>'
                f'<div class="muted" style="margin-top:.5rem;font-size:.8rem">'
-               f'{esc(t("timing", s=len(wave) / SAMPLE_RATE, ms=ms))}</div></div>')
+               f'⚡ {esc(t("timing", s=len(wave) / SAMPLE_RATE, ms=ms))}</div></div>')
     st.audio(wav_bytes(wave), format="audio/wav")
 
 
@@ -705,14 +744,42 @@ def lab_tab() -> None:
 
 
 # ---------------------------------------------------------------- page
+def hero() -> None:
+    _, report = noshow_model()
+    onnx = ARTIFACTS / "emotion_int8.onnx"
+    kpis = [("5", t("kpi_langs")), ("0.73", t("kpi_uar")),
+            (f"{onnx.stat().st_size / 2 ** 20:.0f} MB" if onnx.exists() else "—", t("kpi_size")),
+            (f'{report["results"]["lightgbm"]["roc_auc"]:.3f}' if report else "—", t("kpi_auc"))]
+    html_block('<div class="hero"><div class="orb o1"></div><div class="orb o2"></div>'
+               f'<div class="badge"><span class="dot"></span>{esc(t("badge"))}</div>'
+               f'<h1>🩺 {esc(t("title"))}</h1><p>{t("subtitle")}</p><div class="kpis">'
+               + "".join(f'<div class="kpi"><b>{esc(v)}</b><span>{esc(k)}</span></div>' for v, k in kpis)
+               + "</div></div>")
+
+
+def how_tab() -> None:
+    steps = "".join(
+        f'<div class="step" style="animation-delay:{i * 90}ms"><span class="n">{i + 1}</span><div class="e">{ico}</div>'
+        f'<div class="h">{esc(pick(head))}</div><div class="s">{esc(pick(sub))}</div></div>'
+        for i, (ico, head, sub) in enumerate(HOW_STEPS))
+    models = "".join(
+        f'<div class="model" style="background:{bg};animation-delay:{i * 90}ms"><div class="r">{esc(pick(role))}</div>'
+        f'<div class="m">{esc(name)}</div><div class="d">{esc(pick(desc))}</div><div class="f">'
+        + "".join(f'<div><b>{esc(v)}</b><span>{esc(pick(k))}</span></div>' for v, k in facts) + "</div></div>"
+        for i, (bg, role, name, desc, facts) in enumerate(HOW_MODELS))
+    html_block(f'<h5 class="sec">{esc(t("how_pipe"))}</h5><div class="pipe">{steps}</div>'
+               f'<h5 class="sec">{esc(t("how_models"))}</h5><div class="models">{models}</div>')
+    with st.expander(t("how_more"), expanded=False):
+        st.markdown(t("how_body"))
+
+
 def main() -> None:
     st.set_page_config(page_title="Clinic call assistant · Асистент оператора", page_icon="🩺", layout="wide")
     html_block(CSS)
-    head, switch = st.columns([4, 1.3], vertical_alignment="top")
+    _, switch = st.columns([2, 1])
     with switch:
         st.segmented_control("Language", LANGS, default=LANGS[0], key="lang", label_visibility="collapsed")
-    with head:
-        html_block(f'<div class="hero"><h1>🩺 {esc(t("title"))}</h1><p>{t("subtitle")}</p></div>')
+    hero()
     st.write("")
     call, noshow, lab, how = st.tabs([t("tab_call"), t("tab_noshow"), t("tab_lab"), t("tab_how")])
     with call:
@@ -722,7 +789,7 @@ def main() -> None:
     with lab:
         lab_tab()
     with how:
-        st.markdown(t("how_body"))
+        how_tab()
     html_block(f'<div class="foot">{esc(t("foot"))}</div>')
 
 
